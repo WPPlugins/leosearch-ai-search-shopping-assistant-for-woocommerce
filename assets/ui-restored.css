@@ -1,0 +1,80 @@
+.leosearch__form {
+	min-height: var(--leo-search-height, 54px) !important;
+}
+
+.leosearch__form input,
+.leosearch__form button {
+	font-size: var(--leo-search-font-size, 16px) !important;
+}
+
+.leo-assistant__launcher svg,
+.leo-assistant__avatar svg {
+	fill: none !important;
+	stroke: currentColor !important;
+	stroke-width: 1.45 !important;
+	stroke-linecap: round !important;
+	stroke-linejoin: round !important;
+}
+
+.leo-assistant__window {
+	transform: translateY(18px);
+	opacity: 0;
+	pointer-events: none;
+	transition: transform .22s ease, opacity .22s ease;
+}
+
+.leo-assistant.is-open .leo-assistant__window {
+	transform: translateY(0);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.leo-assistant.is-closing .leo-assistant__window {
+	transform: translateY(18px);
+	opacity: 0;
+}
+
+.leo-assistant__reset {
+	margin-left: auto;
+	padding: 7px 10px;
+	border: 1px solid rgba(255, 255, 255, .38);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .12);
+	color: currentColor;
+	font-size: 11px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.leo-assistant__close {
+	margin-left: 0 !important;
+}
+
+.leo-assistant__form button {
+	display: grid !important;
+	place-items: center !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 42px !important;
+	height: 42px !important;
+	min-width: 42px !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+}
+
+.leo-assistant__form button svg {
+	display: block;
+	width: 19px;
+	height: 19px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.leo-assistant__window {
+		transition: none !important;
+	}
+}
