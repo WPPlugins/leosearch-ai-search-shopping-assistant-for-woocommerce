@@ -64,7 +64,7 @@ final class LeoSearch_Activator {
 			'monthly_limit' => 100,
 			'ai_model'      => 'gpt-4o-mini',
 			'assistant_enabled' => 'yes',
-			'assistant_name' => 'Leo',
+			'assistant_name' => 'CartMuse',
 			'welcome_message' => 'Hi! Tell me what you need and I’ll help you find the right product.',
 			'assistant_position' => 'right',
 			'search_width' => 360,

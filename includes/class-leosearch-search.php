@@ -12,6 +12,9 @@ final class LeoSearch_Search {
 		if ( strlen( $query ) < 2 ) {
 			return array();
 		}
+		if ( 0 === LeoSearch_Indexer::count() ) {
+			return self::catalog_fallback( $query, $limit, $filters );
+		}
 
 		$started = microtime( true );
 		$terms   = array_values( array_filter( preg_split( '/\s+/u', remove_accents( strtolower( $query ) ) ) ) );
@@ -76,7 +79,49 @@ final class LeoSearch_Search {
 		if ( $pinned ) { usort( $rows, fn( $a, $b ) => ( array_search( (int) $a['product_id'], $pinned, true ) === false ? PHP_INT_MAX : array_search( (int) $a['product_id'], $pinned, true ) ) <=> ( array_search( (int) $b['product_id'], $pinned, true ) === false ? PHP_INT_MAX : array_search( (int) $b['product_id'], $pinned, true ) ) ); }
 
 		self::log( $query, count( $rows ), (int) round( ( microtime( true ) - $started ) * 1000 ) );
-		return $rows;
+		return $rows ?: self::catalog_fallback( $query, $limit, $filters );
+	}
+
+	private static function catalog_fallback( string $query, int $limit, array $filters ): array {
+		$settings = get_option( 'leosearch_settings', array() );
+		$excluded = self::id_list( (string) ( $settings['excluded_product_ids'] ?? '' ) );
+		$terms = preg_split( '/[^\p{L}\p{N}]+/u', strtolower( remove_accents( $query ) ) );
+		$stop = array( 'show', 'products', 'product', 'for', 'the', 'me', 'send', 'ideas', 'please', 'under', 'below', 'only', 'options', 'in', 'stock', 'user', 'assistant' );
+		$terms = array_values( array_filter( $terms, fn( $term ) => strlen( $term ) > 2 && ! in_array( $term, $stop, true ) && ! is_numeric( $term ) ) );
+		if ( preg_match( '/christmas|gifts?|holiday|noel/i', $query ) ) {
+			$terms = array( 'gift', 'christmas', 'coffret' );
+		}
+		$ids = array();
+		foreach ( array_slice( array_unique( $terms ), 0, 8 ) as $term ) {
+			$matches = new WP_Query( array(
+				'post_type' => 'product',
+				'post_status' => 'publish',
+				's' => $term,
+				'posts_per_page' => 50,
+				'fields' => 'ids',
+				'no_found_rows' => true,
+				'suppress_filters' => false,
+			) );
+			$ids = array_merge( $ids, $matches->posts );
+		}
+		if ( ! $terms && $filters ) {
+			$ids = wc_get_products( array( 'status' => 'publish', 'limit' => 100, 'return' => 'ids' ) );
+		}
+		$rows = array();
+		foreach ( array_unique( $ids ) as $id ) {
+			$product = wc_get_product( $id );
+			if ( ! $product || ! $product->is_visible() || in_array( (int) $id, $excluded, true ) ) { continue; }
+			$price = $product->get_price();
+			if ( isset( $filters['max_price'] ) && ( '' === $price || (float) $price > (float) $filters['max_price'] ) ) { continue; }
+			if ( isset( $filters['min_price'] ) && ( '' === $price || (float) $price < (float) $filters['min_price'] ) ) { continue; }
+			if ( ! empty( $filters['in_stock_only'] ) && ! $product->is_in_stock() ) { continue; }
+			$rows[] = array( 'product_id' => (int) $id, 'price' => $price, 'title' => $product->get_name() );
+		}
+		if ( in_array( $filters['sort'] ?? '', array( 'price_asc', 'price_desc' ), true ) ) {
+			$direction = 'price_desc' === $filters['sort'] ? -1 : 1;
+			usort( $rows, fn( $a, $b ) => $direction * ( (float) $a['price'] <=> (float) $b['price'] ) );
+		}
+		return array_slice( $rows, 0, min( 50, max( 1, $limit ) ) );
 	}
 
 	public static function decorate( array $rows ): array {

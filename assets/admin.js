@@ -1,4 +1,36 @@
 (() => {
+  const paletteGroups = [
+    ['search_button_bg', 'Buttons and prices', ['accent_color','search_price_color']],
+    ['search_button_text', 'Button text', []],
+    ['search_input_bg', 'Backgrounds', ['search_results_bg']],
+    ['search_input_text', 'Text', ['search_title_color']],
+    ['search_border', 'Borders', ['search_card_border']],
+    ['search_icon_color', 'Secondary text and icons', ['search_status_color']],
+    ['assistant_primary', 'Brand and customer messages', ['assistant_user_bg','assistant_close_text']],
+    ['assistant_primary_text', 'Brand text and icons', ['assistant_user_text']],
+    ['assistant_window_bg', 'Conversation background', []],
+    ['assistant_message_bg', 'Cards, inputs and quick questions', ['assistant_input_bg','assistant_chip_bg','assistant_close_bg','assistant_close_border']],
+    ['assistant_message_text', 'Text', ['assistant_input_text','assistant_chip_text']]
+  ];
+  const field = (key) => document.querySelector('[name="leosearch_settings[' + key + ']"]');
+  paletteGroups.forEach(([key, title, linked]) => {
+    const input = field(key);
+    if (!input) return;
+    input.closest('label').querySelector('span').textContent = title;
+    linked.forEach((name) => { const target = field(name); if (target) target.closest('label').hidden = true; });
+    input.addEventListener('input', () => {
+      input.closest('label').querySelector('code').textContent = input.value;
+      linked.forEach((name) => { const target = field(name); if (target) target.value = input.value; });
+    });
+  });
+  const brand = document.querySelector('.leo-logo');
+  if (brand) {
+    brand.textContent = '';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h12l1 12H4L5 8Z"/><path d="M8 8V6a3 3 0 0 1 6 0v2"/><path d="m19 3 .8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3Z"/><path d="m8 14 2 2 4-4"/></g>';
+    brand.append(svg);
+  }
   const tabs = document.querySelectorAll('.leo-tabs button');
   const panels = document.querySelectorAll('.leo-panel');
 	const groups = { search: ['overview', 'index', 'merchandising', 'diagnostics'], assistant: ['assistant', 'assistant-prompts', 'assistant-branding'], analytics: ['analytics'], integrations: ['providers', 'api'], styling: ['appearance', 'colors'] };

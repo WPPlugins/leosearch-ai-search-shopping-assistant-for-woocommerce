@@ -1,45 +1,45 @@
-=== LeoSearch – AI Search & Shopping Assistant for WooCommerce ===
+=== CartMuse – AI Search & Shopping Assistant for WooCommerce ===
 Contributors: yuss246
 Tags: woocommerce, ai search, product search, shopping assistant
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 License: GPLv2 or later
 
 AI-powered product discovery and shopping assistance for WooCommerce.
 
 == Description ==
 
-LeoSearch helps shoppers find suitable WooCommerce products using natural-language search and a conversational shopping assistant. It supports OpenAI, Claude, DeepSeek and compatible providers, catalog-grounded recommendations, analytics, merchandising, multilingual stores and authenticated app integrations.
+CartMuse helps shoppers find suitable WooCommerce products using natural-language search and a conversational shopping assistant. It supports OpenAI, Claude, DeepSeek and compatible providers, catalog-grounded recommendations, analytics, merchandising, multilingual stores and authenticated app integrations.
 
 == Installation ==
 
 1. Upload and activate the plugin.
 2. Ensure WooCommerce is active.
-3. Open WooCommerce > LeoSearch.
+3. Open WooCommerce > CartMuse.
 4. Connect a provider, rebuild the index and configure the storefront experience.
-
-== Screenshots ==
-
-1. Search dashboard with index status, live search preview and product results.
-2. Shopping assistant settings and storefront chat widget.
-3. AI provider integrations for OpenAI, Claude, DeepSeek and custom compatible APIs.
-4. Analytics dashboard with search insights and Pro analytics previews.
 
 == External services ==
 
-LeoSearch can connect to third-party AI provider APIs when a store administrator selects a provider and saves that provider's API key. These requests are used to interpret shopper search intent and assistant messages. Product results are retrieved from the local WooCommerce catalog.
+CartMuse can connect to third-party AI provider APIs when a store administrator selects a provider and saves that provider's API key. These requests are used to interpret shopper search intent and assistant messages. Product results are retrieved from the local WooCommerce catalog.
 
-OpenAI: When OpenAI is selected, LeoSearch sends the shopper's search query or assistant message, recent assistant conversation context, and a limited set of indexed WooCommerce product information needed to answer the request. Requests are sent only when a shopper uses AI search or the shopping assistant, or when an administrator tests the saved connection. OpenAI provides this service. Terms: https://openai.com/policies/terms-of-use/ Privacy: https://openai.com/policies/privacy-policy/
+OpenAI: When OpenAI is selected, CartMuse sends the shopper's search query or assistant message, recent assistant conversation context, and a limited set of indexed WooCommerce product information needed to answer the request. Requests are sent only when a shopper uses AI search or the shopping assistant, or when an administrator tests the saved connection. OpenAI provides this service. Terms: https://openai.com/policies/terms-of-use/ Privacy: https://openai.com/policies/privacy-policy/
 
-Anthropic Claude: When Claude is selected, LeoSearch sends the shopper's search query or assistant message, recent assistant conversation context, and a limited set of indexed WooCommerce product information needed to answer the request. Requests are sent only when a shopper uses AI search or the shopping assistant, or when an administrator tests the saved connection. Anthropic provides this service. Terms: https://www.anthropic.com/legal/commercial-terms Privacy: https://www.anthropic.com/legal/privacy
+Anthropic Claude: When Claude is selected, CartMuse sends the shopper's search query or assistant message, recent assistant conversation context, and a limited set of indexed WooCommerce product information needed to answer the request. Requests are sent only when a shopper uses AI search or the shopping assistant, or when an administrator tests the saved connection. Anthropic provides this service. Terms: https://www.anthropic.com/legal/commercial-terms Privacy: https://www.anthropic.com/legal/privacy
 
-DeepSeek: When DeepSeek is selected, LeoSearch sends the shopper's search query or assistant message, recent assistant conversation context, and a limited set of indexed WooCommerce product information needed to answer the request. Requests are sent only when a shopper uses AI search or the shopping assistant, or when an administrator tests the saved connection. DeepSeek provides this service. Terms: https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html Privacy: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+DeepSeek: When DeepSeek is selected, CartMuse sends the shopper's search query or assistant message, recent assistant conversation context, and a limited set of indexed WooCommerce product information needed to answer the request. Requests are sent only when a shopper uses AI search or the shopping assistant, or when an administrator tests the saved connection. DeepSeek provides this service. Terms: https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html Privacy: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
 
-Custom compatible API: When a custom API endpoint is configured, LeoSearch sends the same request data to the HTTPS endpoint entered by the site administrator. The site administrator is responsible for reviewing the terms and privacy policy of that custom provider before enabling it.
+Custom compatible API: When a custom API endpoint is configured, CartMuse sends the same request data to the HTTPS endpoint entered by the site administrator. The site administrator is responsible for reviewing the terms and privacy policy of that custom provider before enabling it.
 
 == Changelog ==
+
+= 1.0.16 =
+* Rebranded as CartMuse by Iconotick, retaining existing settings and integrations.
+* Refined the dashboard, simplified color controls and redesigned the shopping widget.
+* Improved catalog fallback search and limited assistant recommendations to four products.
+* Added formatted, concise replies, animated loading and progressive text display.
+* Improved mobile layouts, keyboard controls and asset cache invalidation.
 
 = 1.0.15 =
 * Removed an unnecessary review-only QA checklist document from the package.
@@ -128,7 +128,7 @@ Custom compatible API: When a custom API endpoint is configured, LeoSearch sends
 
 = 0.5.0 =
 * Simplified the admin to Dashboard and AI Integrations tabs.
-* Added TheLeoPress publisher branding and isolated notice suppression.
+* Added Iconotick publisher branding and isolated notice suppression.
 * Added conversational shopping assistant with session context.
 * Added catalog-grounded recommendations and product comparisons.
 * Added direct add-to-cart for purchasable simple products.

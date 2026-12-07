@@ -1,9 +1,10 @@
 <?php
 /**
- * Plugin Name: LeoSearch – AI Search & Shopping Assistant for WooCommerce
+ * Plugin Name: CartMuse – AI Search & Shopping Assistant for WooCommerce
  * Description: AI-powered product discovery and shopping assistance for WooCommerce.
- * Version: 1.0.15
- * Author: TheLeoPress
+ * Version: 1.0.16
+ * Author: Iconotick
+ * Author URI: https://iconotick.com
  * Text Domain: leosearch-ai-search-shopping-assistant-for-woocommerce
  * Requires at least: 6.5
  * Requires Plugins: woocommerce
@@ -15,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LEOSEARCH_VERSION', '1.0.15' );
+define( 'LEOSEARCH_VERSION', '1.0.16' );
 define( 'LEOSEARCH_FILE', __FILE__ );
 define( 'LEOSEARCH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LEOSEARCH_URL', plugin_dir_url( __FILE__ ) );

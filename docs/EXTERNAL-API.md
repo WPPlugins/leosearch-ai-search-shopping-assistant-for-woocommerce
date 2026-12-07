@@ -1,4 +1,4 @@
-# LeoSearch External API
+# CartMuse External API
 
 Enable the API under **Integrations > External App API**. Send the generated key using the `X-LeoSearch-Key` header or a Bearer authorization header.
 
