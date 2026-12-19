@@ -1,8 +1,0 @@
-.leosearch__form {
-	min-height: var(--leo-search-height, 54px) !important;
-}
-
-.leosearch__form input,
-.leosearch__form button {
-	font-size: var(--leo-search-font-size, 16px) !important;
-}

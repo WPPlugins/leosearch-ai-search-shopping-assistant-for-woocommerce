@@ -1,8 +1,0 @@
-.leosearch-admin{max-width:none;margin:24px 20px 60px 0}
-.leosearch-admin .leo-logo{background:#fa591b;color:#151515;border-radius:10px}
-.leo-logo svg{width:27px;height:27px}
-.leosearch-admin [hidden]{display:none!important}
-.leosearch-admin .leo-header{background:#161616;border-radius:8px 8px 0 0}
-.leosearch-admin .leo-card,.leosearch-admin .leo-stats article{border-radius:8px}
-.leosearch-admin .leo-tabs button.is-active{border-color:#fa591b;color:#151515}
-@media(max-width:600px){.leosearch-admin{margin-right:10px}}
